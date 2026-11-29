@@ -1,0 +1,25 @@
+# 三视角模型抓取。hue 保留供原调用方兼容。
+int32 hue
+float32 height_mm
+float32 tool_deg
+float32 z_try_mm
+float32 min_area
+
+# true 时抓稳后调用 /arm/carry 收拢到运输位
+bool lift_after
+# 同一取件任务移车后保留已使用的抬腕重扫预算。
+bool skip_raised_search
+
+---
+bool ok
+string message
+geometry_msgs/Point target_mm
+float32 final_tick
+int32 attempts
+# 恢复位移在 base_link 方向约定中表达，单位米和弧度。
+bool used_raised_search
+bool arm_moved
+bool holding_possible
+bool recovery_available
+float32 recovery_forward_m
+float32 recovery_yaw_rad

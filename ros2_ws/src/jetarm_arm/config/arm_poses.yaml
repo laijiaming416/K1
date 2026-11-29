@@ -1,0 +1,34 @@
+# 命名姿态（舵机刻度 0~1000，顺序固定为 ID 1,2,3,4,5,10）
+#
+# home      ：收拢初始位（robot.json actions 的 home）
+# photo     ：2026-11-29 示教的中间拍照位，和 photo_center 使用同一组刻度
+# transport ：带货运输位，来源 transport_pose_candidate_20261105.json
+#             ID5/ID10 保持当前值；必须先离桌抬升再收拢（/arm/carry 负责分段）
+#
+# 注意：photo / transport 的 j3(j4) 落在 actions.json 的 safe_limits 之外，
+#       只按 robot.json 的机械限位校验，不能用动作组的安全范围。
+
+home: [508, 515, 506, 520, 499, 628]
+
+photo: [500, 370, 326, 97, 528, 651]
+
+transport:
+  positions: [496, 562, 132, 83]   # ID1~ID4
+  preserve: [5, 10]                # 保持当前夹持朝向与接触位置
+  tool_deg: 180
+  lift_mm: 50                      # 收拢前先抬升的高度
+  nominal_tcp_mm: [100, 0, 200]
+# Three-view teaching. ID4=130 is used only for the one raised search pass.
+photo_center: [500, 370, 326, 97, 528, 651]
+photo_left: [750, 370, 326, 97, 528, 651]
+photo_right: [250, 370, 326, 97, 528, 651]
+photo_center_raised: [500, 370, 326, 130, 528, 651]
+photo_left_raised: [750, 370, 326, 130, 528, 651]
+photo_right_raised: [250, 370, 326, 130, 528, 651]
+
+
+# Feedback from the verified empty Z=160 ↔ center segment.
+# A measured match is required before reusing this path with a new speed profile.
+center_reentry_starts:
+  - [508, 416, 197, 193, 526]
+  - [502, 801, 9, 321, 528]  # photo-direct.Aio1EF measured and verified

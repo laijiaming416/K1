@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>c1_lidar</name>
+  <version>0.1.0</version>
+  <description>RPLIDAR C1 薄封装：官方 rplidar_ros 驱动 + 本项目安装参数与静态 TF</description>
+  <maintainer email="laijinxuan@example.com">laijinxuan</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rplidar_ros</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
